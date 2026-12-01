@@ -12,20 +12,25 @@ no real funds, no wallet, no network.
 
 ## Strategy
 
-Early-flow momentum + volume-surge scalp on fresh bonding curves:
+Launch snipe on fresh bonding curves:
 
-- **Enter** a young coin only after real buying flow confirms the move:
-  price up ≥ 12% over the last 8 trades, at least 4 of the last 6 trades
-  buys, net buy flow ≥ 0.5 SOL, real SOL reserve between 1.5 and 80 SOL.
-- **Size** each buy at 1% of the coin's real SOL reserve (the harness cap),
-  between 0.02 and 0.50 SOL — always above the 0.01 SOL round-trip minimum.
-- **Exit** on take-profit (+30%), trailing stop (armed at +15%, sells 12%
-  below the peak), stop-loss (−15%), or a time cap (~10 min, ~4 min when
-  the trade never moves). At most 5 open positions, at most 2 new entries
+- **Enter** a coin on its very first buy trade, when the first buyer
+  already left at least 1.5 SOL of real reserve behind it and the buyers
+  so far are net long. Size is 1% of the coin's real SOL reserve (the
+  harness cap), between 0.01 and 0.05 SOL — always at least the 0.01 SOL
+  round-trip minimum.
+- **Exit** on take-profit (+12%), trailing stop (armed at +10%, sells 10%
+  below the peak), stop-loss (−6%), or a time cap (~10 min, ~4 min when
+  the trade never moves). At most 5 open positions, at most 4 new entries
   per batch, 120-slot cooldown before re-entering a sold coin.
 - **Deterministic**: every decision comes from the hello message and the
   batch stream only — no clock, no environment, no randomness — so two runs
   produce byte-identical action logs.
+
+Measured on the kit's dev window (1,222 coins): momentum chasing after a
+rise and dip-buying both lose money; buying the launch wins ~24% of round
+trips after slot latency and slippage, with a small negative dev PnL
+(−0.52 SOL) that improved with every tuning round.
 
 ## Run it
 
